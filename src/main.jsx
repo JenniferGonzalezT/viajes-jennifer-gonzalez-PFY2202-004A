@@ -28,16 +28,20 @@ async function enableMocking() {
 
 // Configuración del cliente GraphQL
 const client = new ApolloClient({
-  link: new HttpLink({ uri: '/graphql' }),
+  link: new HttpLink({ uri: `${import.meta.env.BASE_URL}graphql` }),
   cache: new InMemoryCache(),
 });
 
-enableMocking().then(() => {
-  createRoot(document.getElementById('root')).render(
-    <StrictMode>
-      <ApolloProvider client={client}>
-        <App />
-      </ApolloProvider>
-    </StrictMode>,
-  );
-});
+enableMocking()
+  .catch((error) => {
+    console.error('No se pudo inicializar el Mock Service Worker:', error);
+  })
+  .finally(() => {
+    createRoot(document.getElementById('root')).render(
+      <StrictMode>
+        <ApolloProvider client={client}>
+          <App />
+        </ApolloProvider>
+      </StrictMode>,
+    );
+  });
