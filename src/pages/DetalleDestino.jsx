@@ -64,7 +64,7 @@ export default function DetalleDestino() {
         <EstadoConsulta
           cargando={cargandoDetalles}
           error={mensajeErrorGraphQL}
-          onReintentar={() => refetch()}
+          onReintentar={() => refetch().catch(() => {})}
           mensajeCarga="Consultando vuelos y hoteles disponibles..."
           vacio={
             !cargandoDetalles &&
