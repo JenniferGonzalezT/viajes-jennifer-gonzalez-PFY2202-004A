@@ -15,7 +15,7 @@ export default function OpcionViajeCard({
       <div className="sm:text-right border-t sm:border-t-0 pt-3 sm:pt-0 border-slate-100">
         <p className="text-xs text-slate-500">{etiquetaPrecio}</p>
         <p className={`text-2xl font-bold ${colorPrecio}`}>
-          ${precio.toLocaleString('es-CL')} USD
+          ${typeof precio === 'number' ? precio.toLocaleString('es-CL') : '—'} USD
         </p>
       </div>
     </article>
