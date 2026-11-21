@@ -27,12 +27,33 @@ export const db = {
       descripcion: 'Capital histórica del Imperio Inca y puerta a Machu Picchu.',
       actividades: ['Machu Picchu', 'Camino Inca', 'Explorar Valle Sagrado'],
     },
+    {
+      id: '4',
+      nombre: 'Patagonia',
+      pais: 'Chile',
+      descripcion: 'Glaciares imponentes, montañas graníticas y senderos australes.',
+      actividades: ['Torres del Paine', 'Navegación en glaciares', 'Trekking'],
+    },
+    {
+      id: '5',
+      nombre: 'Santorini',
+      pais: 'Grecia',
+      descripcion: 'Atardeceres sobre el mar Egeo y arquitectura blanca en acantilados.',
+      actividades: ['Paseo por Oia', 'Catamarán al atardecer', 'Viñedos volcánicos'],
+    },
+    {
+      id: '6',
+      nombre: 'Marrakech',
+      pais: 'Marruecos',
+      descripcion: 'Zocos vibrantes, palacios históricos y puertas al desierto.',
+      actividades: ['Plaza Jemaa el-Fna', 'Jardín Majorelle', 'Excursión al Sahara'],
+    },
   ],
   detallesViaje: {
     '1': {
       vuelos: [
         { id: 'v1', aerolinea: 'Japan Airlines', precio: 1200, fechas: '10 Nov - 24 Nov', disponibilidad: 5 },
-        { id: 'v2', aerolinea: 'ANA', precio: 1150, fechas: '12 Nov - 26 Nov', disponibilidad: 2 },
+        { id: 'v2', aerolinea: 'ANA', precio: 1150, fechas: '12 Nov - 26 Nov', disponibilidad: 1 },
       ],
       hoteles: [
         { id: 'h1', nombre: 'Ryokan Tradicional', precioNoche: 150, disponibilidad: true },
@@ -56,5 +77,20 @@ export const db = {
         { id: 'h5', nombre: 'Cusco Palace', precioNoche: 120, disponibilidad: true },
       ],
     },
+    // Caso borde 1: Sin vuelos y todos los hoteles agotados
+    '4': {
+      vuelos: [],
+      hoteles: [
+        { id: 'h6', nombre: 'Refugio Torres del Paine', precioNoche: 180, disponibilidad: false },
+        { id: 'h7', nombre: 'Hotel Lago Grey', precioNoche: 240, disponibilidad: false },
+      ],
+    },
+    // Caso borde 2: Sin vuelos ni hoteles disponibles
+    '5': {
+      vuelos: [],
+      hoteles: [],
+    },
+    // Caso borde 3: El destino '6' (Marrakech) se omite intencionalmente
+    // para probar la respuesta de error desde GraphQL y el botón Reintentar.
   },
 };
