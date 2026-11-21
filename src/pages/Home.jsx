@@ -1,5 +1,6 @@
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import { useFetch } from '../hooks/useFetch';
+import { validarDestinos } from '../utils/validators';
 import EstadoConsulta from '../components/EstadoConsulta';
 import BarraBusqueda from '../components/BarraBusqueda';
 import DestinoGrid from '../components/DestinoGrid';
@@ -8,7 +9,9 @@ export default function Home() {
   const { data: destinos, cargando, error, reintentar } = useFetch('/api/destinos');
   const [busqueda, setBusqueda] = useState('');
 
-  const destinosFiltrados = (destinos || []).filter((destino) => {
+  const destinosValidos = useMemo(() => validarDestinos(destinos), [destinos]);
+
+  const destinosFiltrados = destinosValidos.filter((destino) => {
     const termino = busqueda.trim().toLowerCase();
     return (
       destino.nombre.toLowerCase().includes(termino) ||

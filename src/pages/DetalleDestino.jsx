@@ -1,7 +1,9 @@
+import { useMemo } from 'react';
 import { useParams, Link } from 'react-router';
 import { useQuery } from '@apollo/client/react';
 import { useFetch } from '../hooks/useFetch';
 import { GET_DETALLES_DESTINO } from '../graphql/queries';
+import { validarDestinos, validarVuelos, validarHoteles } from '../utils/validators';
 import EstadoConsulta from '../components/EstadoConsulta';
 import DestinoHeader from '../components/DestinoHeader';
 import ListaVuelos from '../components/ListaVuelos';
@@ -18,7 +20,8 @@ export default function DetalleDestino() {
     reintentar: reintentarDestinos,
   } = useFetch('/api/destinos');
 
-  const destinoActual = destinos?.find((d) => d.id === id);
+  const destinosValidos = useMemo(() => validarDestinos(destinos), [destinos]);
+  const destinoActual = destinosValidos.find((d) => d.id === id);
 
   // Vuelos y hoteles del destino desde GraphQL (solo si el destino existe)
   const {
@@ -31,8 +34,14 @@ export default function DetalleDestino() {
     skip: !destinoActual,
   });
 
-  const vuelos = dataGraphQL?.detallesDestino?.vuelos || [];
-  const hoteles = dataGraphQL?.detallesDestino?.hoteles || [];
+  const vuelos = useMemo(
+    () => validarVuelos(dataGraphQL?.detallesDestino?.vuelos),
+    [dataGraphQL],
+  );
+  const hoteles = useMemo(
+    () => validarHoteles(dataGraphQL?.detallesDestino?.hoteles),
+    [dataGraphQL],
+  );
 
   const mensajeErrorGraphQL = errorGraphQL
     ? errorGraphQL.message?.toLowerCase().includes('failed to fetch')
