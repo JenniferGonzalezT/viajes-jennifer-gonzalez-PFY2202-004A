@@ -50,7 +50,11 @@ export default function Home() {
         onReintentar={reintentar}
         mensajeCarga="Cargando destinos disponibles..."
         vacio={!cargando && !error && destinosFiltrados.length === 0}
-        mensajeVacio="No encontramos destinos que coincidan con tu búsqueda."
+        mensajeVacio={
+          busqueda.trim()
+            ? 'No encontramos destinos que coincidan con tu búsqueda.'
+            : 'No hay destinos disponibles en este momento.'
+        }
         mostrarInicioEnError={false}
       >
         <DestinoGrid destinos={destinosFiltrados} />
