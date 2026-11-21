@@ -1,36 +1,34 @@
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import { ApolloClient, HttpLink, InMemoryCache } from "@apollo/client";
-import { ApolloProvider } from "@apollo/client/react";
-import './index.css'
-import App from './App.jsx'
+import { StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
+import { BrowserRouter } from 'react-router';
+import { ApolloProvider } from '@apollo/client/react';
+import { apolloClient } from './graphql/client';
+import './index.css';
+import App from './App.jsx';
 
 async function enableMocking() {
+  // Mantiene MSW activo en desarrollo y en el build estático (GitHub Pages),
+  // salvo que se desactive explícitamente con VITE_MSW_ENABLED=false
+  const mocksHabilitados =
+    import.meta.env.DEV || import.meta.env.VITE_MSW_ENABLED !== 'false';
 
-  // En un entorno productivo real con backend propio, MSW se restringe solo a desarrollo:
-  if (!import.meta.env.DEV) {
+  if (!mocksHabilitados) {
     return;
   }
-  // Se mantiene comentado para que el build estático desplegado en GitHub Pages
-  // (modo producción) active el Service Worker y simule las respuestas de la API REST.
-
 
   const { worker } = await import('./mocks/browser');
-  
-  return worker.start({ 
-    // Indicar a MSW la ruta exacta del worker respetando el base de Vite
+
+  return worker.start({
     serviceWorker: {
-      url: `${import.meta.env.BASE_URL}mockServiceWorker.js`
+      url: `${import.meta.env.BASE_URL}mockServiceWorker.js`,
+      options: { scope: import.meta.env.BASE_URL },
     },
-    onUnhandledRequest: 'bypass' 
+    onUnhandledRequest: 'bypass',
   });
 }
 
-// Configuración del cliente GraphQL
-const client = new ApolloClient({
-  link: new HttpLink({ uri: `${import.meta.env.BASE_URL}graphql` }),
-  cache: new InMemoryCache(),
-});
+// Normalizar basename eliminando la barra final (ej. "/agencia/" -> "/agencia")
+const basename = import.meta.env.BASE_URL.replace(/\/$/, '') || '/';
 
 enableMocking()
   .catch((error) => {
@@ -39,8 +37,10 @@ enableMocking()
   .finally(() => {
     createRoot(document.getElementById('root')).render(
       <StrictMode>
-        <ApolloProvider client={client}>
-          <App />
+        <ApolloProvider client={apolloClient}>
+          <BrowserRouter basename={basename}>
+            <App />
+          </BrowserRouter>
         </ApolloProvider>
       </StrictMode>,
     );

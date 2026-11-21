@@ -1,5 +1,5 @@
 import { Suspense } from 'react';
-import { BrowserRouter, Routes, Route } from 'react-router';
+import { Routes, Route } from 'react-router';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import Spinner from './components/Spinner';
@@ -7,30 +7,26 @@ import { rutasApp } from './routes/routes.config';
 
 export default function App() {
   return (
-    <BrowserRouter basename={import.meta.env.BASE_URL}>
-      <div className="min-h-screen flex flex-col">
+    <div className="min-h-screen flex flex-col">
+      <Navbar />
 
-        <Navbar />
+      <main className="flex-grow">
+        <Routes>
+          {rutasApp.map(({ path, element }) => (
+            <Route
+              key={path}
+              path={path}
+              element={
+                <Suspense fallback={<Spinner mensaje="Cargando vista..." />}>
+                  {element}
+                </Suspense>
+              }
+            />
+          ))}
+        </Routes>
+      </main>
 
-        <main className="flex-grow">
-          <Routes>
-            {rutasApp.map(({ path, element }) => (
-              <Route
-                key={path}
-                path={path}
-                element={
-                  <Suspense fallback={<Spinner mensaje="Cargando vista..." />}>
-                    {element}
-                  </Suspense>
-                }
-              />
-            ))}
-          </Routes>
-        </main>
-
-        <Footer />
-        
-      </div>
-    </BrowserRouter>
+      <Footer />
+    </div>
   );
 }
