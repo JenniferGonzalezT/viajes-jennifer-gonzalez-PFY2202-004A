@@ -6,7 +6,7 @@ export default function OpcionViajeCard({
   children,
 }) {
   return (
-    <article className="bg-white rounded-xl shadow-sm border border-sky-100 p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+    <article className="bg-white rounded-xl shadow-sm border border-sky-100 p-5 sm:min-h-[128px] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
       <div>
         <h3 className="text-lg font-bold text-color-oscuro">{titulo}</h3>
         {children}
