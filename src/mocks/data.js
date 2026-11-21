@@ -60,24 +60,24 @@ export const db = {
         { id: 'h2', nombre: 'Kyoto Modern Hotel', precioNoche: 90, disponibilidad: false },
       ],
     },
+    // Caso borde: Con vuelos disponibles, pero sin hoteles registrados
     '2': {
       vuelos: [
         { id: 'v3', aerolinea: 'Icelandair', precio: 800, fechas: '05 Dic - 15 Dic', disponibilidad: 10 },
       ],
-      hoteles: [
-        { id: 'h3', nombre: 'Glacier View Lodge', precioNoche: 200, disponibilidad: true },
-      ],
+      hoteles: [],
     },
     '3': {
       vuelos: [
         { id: 'v4', aerolinea: 'LATAM', precio: 600, fechas: '01 Oct - 10 Oct', disponibilidad: 8 },
+        { id: 'v5', aerolinea: 'Sky Airline', precio: 540, fechas: '03 Oct - 12 Oct', disponibilidad: 0 },
       ],
       hoteles: [
         { id: 'h4', nombre: 'Inca Trail Hostel', precioNoche: 40, disponibilidad: true },
         { id: 'h5', nombre: 'Cusco Palace', precioNoche: 120, disponibilidad: true },
       ],
     },
-    // Caso borde 1: Sin vuelos y todos los hoteles agotados
+    // Caso borde: Sin vuelos y todos los hoteles agotados
     '4': {
       vuelos: [],
       hoteles: [
@@ -85,12 +85,12 @@ export const db = {
         { id: 'h7', nombre: 'Hotel Lago Grey', precioNoche: 240, disponibilidad: false },
       ],
     },
-    // Caso borde 2: Sin vuelos ni hoteles disponibles
+    // Caso borde: Sin vuelos ni hoteles disponibles
     '5': {
       vuelos: [],
       hoteles: [],
     },
-    // Caso borde 3: El destino '6' (Marrakech) se omite intencionalmente
+    // Caso borde: El destino '6' (Marrakech) se omite intencionalmente
     // para probar la respuesta de error desde GraphQL y el botón Reintentar.
   },
 };
