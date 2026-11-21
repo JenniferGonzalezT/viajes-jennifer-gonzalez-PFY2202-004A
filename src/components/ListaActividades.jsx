@@ -1,4 +1,6 @@
-export default function ListaActividades({ actividades, mostrarTitulo = false }) {
+export default function ListaActividades({ actividades = [], mostrarTitulo = false }) {
+  if (actividades.length === 0) return null;
+  
   return (
     <div>
       {mostrarTitulo && (

@@ -18,7 +18,7 @@ export default function ListaHoteles({ hoteles }) {
               type="checkbox"
               checked={soloDisponibles}
               onChange={(e) => setSoloDisponibles(e.target.checked)}
-              className="rounded text-color-primario focus:ring-color-primario"
+              className="rounded accent-color-primario focus:ring-color-primario"
             />
             Solo disponibles
           </label>
