@@ -2,7 +2,7 @@ import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 
 // https://vite.dev/config/
-export default defineConfig(({ command }) => ({
+export default defineConfig(({ mode }) => ({
   plugins: [react()],
-  base: command === 'build' ? '/viajes-jennifer-gonzalez-PFY2202-004A/' : '/',
+  base: mode === 'production' ? '/viajes-jennifer-gonzalez-PFY2202-004A/' : '/',
 }));
