@@ -5,10 +5,10 @@ module.exports = {
   },
   setupFilesAfterEnv: ['<rootDir>/src/setupTests.js'],
   transform: {
-    '^.+\\.[jt]sx?$': 'babel-jest',
+    '^.+\\.[cm]?[jt]sx?$': 'babel-jest',
   },
   transformIgnorePatterns: [
-    '/node_modules/(?!(msw|@mswjs|until-async)/)',
+    '/node_modules/(?!(msw|@mswjs|until-async|rettime|outvariant|@open-draft|headers-polyfill|strict-event-emitter)/)',
   ],
   collectCoverageFrom: [
     'src/**/*.{js,jsx}',
