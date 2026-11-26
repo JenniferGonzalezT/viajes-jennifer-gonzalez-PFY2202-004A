@@ -2,7 +2,7 @@
 
 ## 📎 Descripción
 
-Aplicación web SPA (Single Page Application) desarrollada con React y Vite para la actividad sumativa de la Semana 5 de la asignatura **Desarrollo Frontend II (PFY2202)**. Permite explorar un catálogo de destinos turísticos y consultar en tiempo real las opciones de vuelos y hoteles disponibles mediante una **arquitectura híbrida que integra REST y GraphQL** sobre un backend simulado con **Mock Service Worker (MSW)** y **Apollo Client**.
+Aplicación web SPA (Single Page Application) desarrollada con React y Vite para la asignatura **Desarrollo Frontend II (PFY2202)**. Permite explorar un catálogo de destinos turísticos y consultar en tiempo real las opciones de vuelos y hoteles disponibles mediante una **arquitectura híbrida que integra REST y GraphQL** sobre un backend simulado con **Mock Service Worker (MSW)** y **Apollo Client**.
 
 ---
 
@@ -68,6 +68,7 @@ El mock incluye distintos escenarios para validar la resiliencia de la interfaz:
 - **API Mocking:** Mock Service Worker (`msw` v2)
 - **Estilos:** Tailwind CSS v3
 - **Despliegue:** GitHub Pages (`gh-pages`)
+- **Testing:** Jest, React Testing Library (`@testing-library/react`, `user-event`, `jest-dom`), `jest-fixed-jsdom`, Babel y MSW (`msw/node`)
 
 ---
 
@@ -76,46 +77,59 @@ El mock incluye distintos escenarios para validar la resiliencia de la interfaz:
 ```text
 viajes-jennifer-gonzalez-PFY2202-004A/
 ├── public/
-│   └── mockServiceWorker.js        # Service Worker generado por MSW
+│   └── mockServiceWorker.js           # Service Worker generado por MSW
 ├── src/
 │   ├── components/
-│   │   ├── BarraBusqueda.jsx       # Buscador accesible por ciudad o país
-│   │   ├── DestinoCard.jsx         # Tarjeta de destino en el catálogo
-│   │   ├── DestinoGrid.jsx         # Grilla responsiva de destinos
-│   │   ├── DestinoHeader.jsx       # Encabezado con detalle del destino
-│   │   ├── EstadoConsulta.jsx      # Gestor unificado de carga, error y vacío
-│   │   ├── Footer.jsx              # Pie de página institucional
-│   │   ├── HotelCard.jsx           # Tarjeta de hotel (compone OpcionViajeCard)
-│   │   ├── ListaActividades.jsx    # Listado de actividades con guarda defensiva
-│   │   ├── ListaHoteles.jsx        # Lista de hoteles con filtro de disponibilidad
-│   │   ├── ListaVuelos.jsx         # Lista de vuelos con filtro de disponibilidad
-│   │   ├── MensajeError.jsx        # Alerta accesible (role="alert") con reintento
-│   │   ├── Navbar.jsx              # Barra de navegación con estados activos (NavLink)
-│   │   ├── OpcionViajeCard.jsx     # Tarjeta base reutilizable para vuelos y hoteles
-│   │   ├── Spinner.jsx             # Indicador accesible de carga (role="status")
-│   │   └── VueloCard.jsx           # Tarjeta de vuelo con estados de cupos
+│   │   ├── BarraBusqueda.jsx          # Buscador accesible por ciudad o país
+│   │   ├── BarraBusqueda.test.jsx     # Pruebas unitarias de BarraBusqueda
+│   │   ├── DestinoCard.jsx            # Tarjeta de destino en el catálogo
+│   │   ├── DestinoGrid.jsx            # Grilla responsiva de destinos
+│   │   ├── DestinoHeader.jsx          # Encabezado con detalle del destino
+│   │   ├── EstadoConsulta.jsx         # Gestor unificado de carga, error y vacío
+│   │   ├── EstadoConsulta.test.jsx    # Pruebas de estados y reintento en EstadoConsulta
+│   │   ├── Footer.jsx                 # Pie de página institucional
+│   │   ├── HotelCard.jsx              # Tarjeta de hotel (compone OpcionViajeCard)
+│   │   ├── ListaActividades.jsx       # Listado de actividades con guarda defensiva
+│   │   ├── ListaHoteles.jsx           # Lista de hoteles con filtro de disponibilidad
+│   │   ├── ListaHoteles.test.jsx      # Pruebas de renderizado y filtro en ListaHoteles
+│   │   ├── ListaVuelos.jsx            # Lista de vuelos con filtro de disponibilidad
+│   │   ├── ListaVuelos.test.jsx       # Pruebas de renderizado y filtro en ListaVuelos
+│   │   ├── MensajeError.jsx           # Alerta accesible (role="alert") con reintento
+│   │   ├── Navbar.jsx                 # Barra de navegación con estados activos (NavLink)
+│   │   ├── OpcionViajeCard.jsx        # Tarjeta base reutilizable para vuelos y hoteles
+│   │   ├── Spinner.jsx                # Indicador accesible de carga (role="status")
+│   │   └── VueloCard.jsx              # Tarjeta de vuelo con estados de cupos
 │   ├── graphql/
-│   │   ├── client.js               # Configuración de ApolloClient e InMemoryCache
-│   │   └── queries.js              # Definición de consulta GraphQL (GET_DETALLES_DESTINO)
+│   │   ├── client.js                  # Configuración de ApolloClient e InMemoryCache
+│   │   └── queries.js                 # Definición de consulta GraphQL (GET_DETALLES_DESTINO)
 │   ├── hooks/
-│   │   └── useFetch.js             # Hook REST con caché TTL, deduplicación y AbortController
+│   │   ├── useFetch.js                # Hook REST con caché TTL, deduplicación y AbortController
+│   │   └── useFetch.test.js           # Pruebas de caché, errores HTTP y reintento con MSW
 │   ├── mocks/
-│   │   ├── browser.js              # Registro del worker MSW en el navegador
-│   │   ├── data.js                 # Base de datos simulada y latencias configurables
-│   │   └── handlers.js             # Interceptores combinados para REST y GraphQL
+│   │   ├── browser.js                 # Registro del worker MSW en el navegador
+│   │   ├── data.js                    # Base de datos simulada y latencias configurables
+│   │   ├── handlers.js                # Interceptores combinados para REST y GraphQL
+│   │   └── server.js                  # Servidor MSW para pruebas en Node (Jest)
 │   ├── pages/
-│   │   ├── DetalleDestino.jsx      # Vista híbrida (REST + GraphQL) de vuelos y hoteles
-│   │   ├── Home.jsx                # Catálogo principal con búsqueda en tiempo real
-│   │   └── NotFound.jsx            # Vista comodín para rutas no encontradas (404)
+│   │   ├── DetalleDestino.jsx         # Vista híbrida (REST + GraphQL) de vuelos y hoteles
+│   │   ├── DetalleDestino.test.jsx    # Pruebas de integración REST + GraphQL (Apollo + MSW)
+│   │   ├── Home.jsx                   # Catálogo principal con búsqueda en tiempo real
+│   │   ├── Home.test.jsx              # Pruebas de integración del catálogo y buscador
+│   │   └── NotFound.jsx               # Vista comodín para rutas no encontradas (404)
 │   ├── routes/
-│   │   └── routes.config.jsx       # Rutas centralizadas con React.lazy (Code Splitting)
+│   │   └── routes.config.jsx          # Rutas centralizadas con React.lazy (Code Splitting)
 │   ├── utils/
-│   │   └── validators.js           # Validadores puros de integridad para datos externos
-│   ├── App.jsx                     # Layout principal, Routes y Suspense
-│   ├── index.css                   # Directivas de Tailwind CSS y clases @apply
-│   └── main.jsx                    # Proveedores globales e inicialización de MSW
+│   │   ├── validators.js              # Validadores puros de integridad para datos externos
+│   │   └── validators.test.js         # Pruebas unitarias de los validadores de datos
+│   ├── App.jsx                        # Layout principal, Routes y Suspense
+│   ├── App.test.jsx                   # Pruebas de enrutamiento y ruta comodín 404
+│   ├── index.css                      # Directivas de Tailwind CSS y clases @apply
+│   ├── main.jsx                       # Proveedores globales e inicialización de MSW
+│   └── setupTests.js                  # Configuración global de jest-dom y ciclo de vida MSW
+├── babel.config.cjs                   # Transformación JSX e import.meta.env para Jest
 ├── eslint.config.js
 ├── index.html
+├── jest.config.cjs                    # Configuración de Jest, JSDOM y cobertura
 ├── package-lock.json
 ├── package.json
 ├── postcss.config.js
@@ -123,6 +137,29 @@ viajes-jennifer-gonzalez-PFY2202-004A/
 ├── tailwind.config.js
 └── vite.config.js
 ```
+
+---
+
+## 🧪 Pruebas Unitarias e Integración
+
+El proyecto cuenta con una suite automatizada configurada con **Jest**, **React Testing Library (`@testing-library/react`, `user-event`, `jest-dom`)** y **MSW (`msw/node`)**, reutilizando los mismos manejadores REST y GraphQL de la aplicación.
+
+### Comandos de pruebas
+```bash
+# Ejecutar todas las suites de pruebas
+npm test
+
+# Ejecutar pruebas con reporte de cobertura
+npm run test:coverage
+```
+
+### Resumen de cobertura (9 suites · 32 pruebas aprobadas)
+| Métrica | Cobertura obtenida | Mínimo requerido |
+| :--- | :--- | :--- |
+| Sentencias (Stmts) | 93.86% | 50% |
+| Funciones (Funcs) | 98.38% | 50% |
+| Líneas (Lines) | 95.33% | 50% |
+| Ramas (Branch) | 86.30% | — |
 
 ---
 
