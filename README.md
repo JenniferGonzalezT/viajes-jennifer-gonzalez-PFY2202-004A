@@ -159,7 +159,7 @@ npm run test:coverage
 | Sentencias (Stmts) | 93.86% | 50% |
 | Funciones (Funcs) | 98.38% | 50% |
 | Líneas (Lines) | 95.33% | 50% |
-| Ramas (Branch) | 86.30% | — |
+| Ramas (Branch) | 86.39% | — |
 
 ---
 
