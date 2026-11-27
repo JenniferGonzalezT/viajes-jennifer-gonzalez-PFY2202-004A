@@ -71,6 +71,7 @@ describe('Validadores de datos externos (validators.js)', () => {
       id: 'h1',
       nombre: 'Ryokan Sakura',
       precioNoche: 180,
+      fechas: '10 Nov - 20 Nov',
       disponibilidad: true,
     };
 
@@ -79,11 +80,12 @@ describe('Validadores de datos externos (validators.js)', () => {
       expect(esHotelValido({ ...hotelValido, disponibilidad: false })).toBe(true);
     });
 
-    test('rechaza hoteles con disponibilidad no booleana o precio inválido', () => {
+    test('rechaza hoteles con disponibilidad no booleana, precio inválido, nombre o fechas vacías', () => {
       expect(esHotelValido(undefined)).toBe(false);
       expect(esHotelValido({ ...hotelValido, disponibilidad: 'si' })).toBe(false);
       expect(esHotelValido({ ...hotelValido, precioNoche: -50 })).toBe(false);
       expect(esHotelValido({ ...hotelValido, nombre: '  ' })).toBe(false);
+      expect(esHotelValido({ ...hotelValido, fechas: '   ' })).toBe(false);
     });
 
     test('validarHoteles filtra únicamente los hoteles válidos', () => {

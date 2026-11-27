@@ -34,6 +34,7 @@ export const esHotelValido = (hotel) =>
       esTextoNoVacio(hotel.id) &&
       esTextoNoVacio(hotel.nombre) &&
       esNumeroNoNegativo(hotel.precioNoche) &&
+      esTextoNoVacio(hotel.fechas) &&
       typeof hotel.disponibilidad === 'boolean',
   );
 

@@ -14,6 +14,7 @@ export const GET_DETALLES_DESTINO = gql`
         id
         nombre
         precioNoche
+        fechas
         disponibilidad
       }
     }

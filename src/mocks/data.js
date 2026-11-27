@@ -56,8 +56,8 @@ export const db = {
         { id: 'v2', aerolinea: 'ANA', precio: 1150, fechas: '12 Nov - 26 Nov', disponibilidad: 1 },
       ],
       hoteles: [
-        { id: 'h1', nombre: 'Ryokan Tradicional', precioNoche: 150, disponibilidad: true },
-        { id: 'h2', nombre: 'Kyoto Modern Hotel', precioNoche: 90, disponibilidad: false },
+        { id: 'h1', nombre: 'Ryokan Tradicional', precioNoche: 150, fechas: '10 Nov - 25 Nov', disponibilidad: true },
+        { id: 'h2', nombre: 'Kyoto Modern Hotel', precioNoche: 90, fechas: '05 Nov - 23 Nov', disponibilidad: false },
       ],
     },
     // Caso borde: Con vuelos disponibles, pero sin hoteles registrados
@@ -73,16 +73,16 @@ export const db = {
         { id: 'v5', aerolinea: 'Sky Airline', precio: 540, fechas: '03 Oct - 12 Oct', disponibilidad: 0 },
       ],
       hoteles: [
-        { id: 'h4', nombre: 'Inca Trail Hostel', precioNoche: 40, disponibilidad: true },
-        { id: 'h5', nombre: 'Cusco Palace', precioNoche: 120, disponibilidad: true },
+        { id: 'h4', nombre: 'Inca Trail Hostel', precioNoche: 40, fechas: '01 Oct - 12 Oct', disponibilidad: true },
+        { id: 'h5', nombre: 'Cusco Palace', precioNoche: 120, fechas: '03 Oct - 18 Oct', disponibilidad: true },
       ],
     },
     // Caso borde: Sin vuelos y todos los hoteles agotados
     '4': {
       vuelos: [],
       hoteles: [
-        { id: 'h6', nombre: 'Refugio Torres del Paine', precioNoche: 180, disponibilidad: false },
-        { id: 'h7', nombre: 'Hotel Lago Grey', precioNoche: 240, disponibilidad: false },
+        { id: 'h6', nombre: 'Refugio Torres del Paine', precioNoche: 180, fechas: '01 Sep - 12 Sep', disponibilidad: false },
+        { id: 'h7', nombre: 'Hotel Lago Grey', precioNoche: 240, fechas: '03 Sep - 25 Sep', disponibilidad: false },
       ],
     },
     // Caso borde: Sin vuelos ni hoteles disponibles

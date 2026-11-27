@@ -8,6 +8,9 @@ export default function HotelCard({ hotel }) {
       etiquetaPrecio="Por noche"
       colorPrecio="text-color-secundario"
     >
+      <p className="text-sm text-slate-600 mt-1">
+        <span className="font-medium text-color-oscuro">Fechas:</span> {hotel.fechas}
+      </p>
       <span
         className={`badge-estado mt-2 ${
           hotel.disponibilidad

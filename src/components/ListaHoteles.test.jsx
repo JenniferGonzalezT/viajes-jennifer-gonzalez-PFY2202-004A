@@ -3,8 +3,8 @@ import userEvent from '@testing-library/user-event';
 import ListaHoteles from './ListaHoteles';
 
 const hotelesMock = [
-  { id: 'h1', nombre: 'Hotel Sakura', precioNoche: 180, disponibilidad: true },
-  { id: 'h2', nombre: 'Hostal Norte', precioNoche: 90, disponibilidad: false },
+  { id: 'h1', nombre: 'Hotel Sakura', precioNoche: 180, fechas: '10 Nov - 20 Nov', disponibilidad: true },
+  { id: 'h2', nombre: 'Hostal Norte', precioNoche: 90, fechas: '15 Nov - 25 Nov', disponibilidad: false },
 ];
 
 describe('Componente ListaHoteles', () => {
@@ -13,8 +13,10 @@ describe('Componente ListaHoteles', () => {
     render(<ListaHoteles hoteles={hotelesMock} />);
 
     expect(screen.getByText('Hotel Sakura')).toBeInTheDocument();
+    expect(screen.getByText(/10 Nov - 20 Nov/i)).toBeInTheDocument();
     expect(screen.getByText('Disponible')).toBeInTheDocument();
     expect(screen.getByText('Hostal Norte')).toBeInTheDocument();
+    expect(screen.getByText(/15 Nov - 25 Nov/i)).toBeInTheDocument();
     expect(screen.getByText('Sin disponibilidad')).toBeInTheDocument();
 
     await user.click(screen.getByLabelText(/solo disponibles/i));
