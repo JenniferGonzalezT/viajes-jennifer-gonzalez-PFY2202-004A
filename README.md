@@ -68,7 +68,9 @@ El mock incluye distintos escenarios para validar la resiliencia de la interfaz:
 - **API Mocking:** Mock Service Worker (`msw` v2)
 - **Estilos:** Tailwind CSS v3
 - **Despliegue:** GitHub Pages (`gh-pages`)
-- **Testing:** Jest, React Testing Library (`@testing-library/react`, `user-event`, `jest-dom`), `jest-fixed-jsdom`, Babel y MSW (`msw/node`)
+- **Testing Unitario e Integración:** Jest, React Testing Library (`@testing-library/react`, `user-event`, `jest-dom`), `jest-fixed-jsdom`, Babel y MSW (`msw/node`)
+- **Testing E2E:** Cypress (`cypress`)
+- **Calidad de Código (Linting):** ESLint (`eslint`, `eslint-plugin-react-hooks`, `eslint-plugin-react-refresh`)
 
 ---
 
@@ -76,6 +78,14 @@ El mock incluye distintos escenarios para validar la resiliencia de la interfaz:
 
 ```text
 viajes-jennifer-gonzalez-PFY2202-004A/
+├── cypress/
+│   ├── e2e/
+│   │   └── albaviajes.cy.js           # 5 pruebas E2E de flujos completos con MSW
+│   ├── fixtures/
+│   │   └── example.json               # Datos de ejemplo generados por Cypress
+│   └── support/
+│       ├── commands.js                # Comandos personalizados de Cypress
+│       └── e2e.js                     # Configuración global de soporte E2E
 ├── public/
 │   └── mockServiceWorker.js           # Service Worker generado por MSW
 ├── src/
@@ -127,7 +137,8 @@ viajes-jennifer-gonzalez-PFY2202-004A/
 │   ├── main.jsx                       # Proveedores globales e inicialización de MSW
 │   └── setupTests.js                  # Configuración global de jest-dom y ciclo de vida MSW
 ├── babel.config.cjs                   # Transformación JSX e import.meta.env para Jest
-├── eslint.config.js
+├── cypress.config.js                  # Configuración de Cypress (baseUrl)
+├── eslint.config.js                   # Reglas de ESLint para React, Jest y Cypress
 ├── index.html
 ├── jest.config.cjs                    # Configuración de Jest, JSDOM y cobertura
 ├── package-lock.json
@@ -140,11 +151,9 @@ viajes-jennifer-gonzalez-PFY2202-004A/
 
 ---
 
-## 🧪 Pruebas Unitarias e Integración
+## 🧪 Pruebas Automatizadas y Calidad de Código
 
-El proyecto cuenta con una suite automatizada configurada con **Jest**, **React Testing Library (`@testing-library/react`, `user-event`, `jest-dom`)** y **MSW (`msw/node`)**, reutilizando los mismos manejadores REST y GraphQL de la aplicación.
-
-### Comandos de pruebas
+### 1. Pruebas Unitarias e Integración (Jest + RTL + MSW)
 ```bash
 # Ejecutar todas las suites de pruebas
 npm test
@@ -156,10 +165,36 @@ npm run test:coverage
 ### Resumen de cobertura (9 suites · 32 pruebas aprobadas)
 | Métrica | Cobertura obtenida | Mínimo requerido |
 | :--- | :--- | :--- |
-| Sentencias (Stmts) | 93.86% | 50% |
-| Funciones (Funcs) | 98.38% | 50% |
-| Líneas (Lines) | 95.33% | 50% |
+| Sentencias (Stmts) | 93.86% | 60% |
+| Funciones (Funcs) | 98.38% | 60% |
+| Líneas (Lines) | 95.33% | 60% |
 | Ramas (Branch) | 86.39% | — |
+
+### 2. Pruebas End-to-End (E2E) con Cypress
+Las pruebas E2E validan los flujos reales del usuario en el navegador con el servidor de desarrollo y MSW activos (`cypress/e2e/albaviajes.cy.js`):
+1. **Carga inicial del catálogo (REST + MSW):** Verifica `nav`, `footer`, `h1` y la renderización de los 6 destinos.
+2. **Búsqueda en tiempo real:** Filtra destinos por país (`Japón`) y valida el mensaje de búsqueda sin coincidencias.
+3. **Navegación a detalle (React Router + GraphQL) y filtros:** Accede a Kioto (`/destino/1`), valida vuelos y hoteles, interactúa con *"Solo disponibles"* y regresa al inicio.
+4. **Manejo de errores GraphQL:** Accede a **Marrakech** (`/destino/6`), verifica la alerta `[role="alert"]` y el botón **Reintentar**.
+5. **Destino inexistente y ruta 404:** Comprueba el aviso en `/destino/999` y la vista `NotFound` en rutas inválidas con enlace de retorno.
+
+```bash
+# En una terminal, levantar el servidor local
+npm run dev
+
+# En una segunda terminal, ejecutar Cypress (modo visual o consola)
+# Modo Visual
+npm run cy:open
+
+# Modo Consola
+npm run cy:run
+```
+
+### 3. Linting (ESLint)
+```bash
+# Validar sintaxis, reglas de React Hooks, Jest y Cypress
+npm run lint
+```
 
 ---
 
