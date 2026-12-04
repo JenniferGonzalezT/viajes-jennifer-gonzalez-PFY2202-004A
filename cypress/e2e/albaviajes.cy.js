@@ -34,9 +34,21 @@ describe('AlbaViajes - Pruebas E2E con MSW (REST + GraphQL)', () => {
     cy.contains(/vuelos/i).should('be.visible');
     cy.contains(/hoteles/i).should('be.visible');
 
+    // Verifica datos concretos de la respuesta GraphQL (vuelos y hoteles)
+    cy.contains('Japan Airlines').should('be.visible');
+    cy.contains('10 Nov - 24 Nov').should('be.visible');
+    cy.contains('Ryokan Tradicional').should('be.visible');
+    cy.contains('10 Nov - 25 Nov').should('be.visible');
+
     // Interactúa con el filtro "Solo disponibles"
     cy.get('input[type="checkbox"]').first().check().should('be.checked');
     cy.get('input[type="checkbox"]').first().uncheck().should('not.be.checked');
+
+    // Verifica que el filtro de hoteles disponibles oculte los sin disponibilidad
+    cy.get('input[type="checkbox"]').last().check().should('be.checked');
+    cy.contains('Kyoto Modern Hotel').should('not.exist');
+    cy.get('input[type="checkbox"]').last().uncheck().should('not.be.checked');
+    cy.contains('Kyoto Modern Hotel').should('be.visible');
 
     // Regresa al catálogo principal
     cy.contains(/volver a todos los destinos/i).click();
