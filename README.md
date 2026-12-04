@@ -165,9 +165,9 @@ npm run test:coverage
 ### Resumen de cobertura (9 suites · 32 pruebas aprobadas)
 | Métrica | Cobertura obtenida | Mínimo requerido |
 | :--- | :--- | :--- |
-| Sentencias (Stmts) | 93.86% | 60% |
-| Funciones (Funcs) | 98.38% | 60% |
-| Líneas (Lines) | 95.33% | 60% |
+| Sentencias (Stmts) | 93.86% | 90% |
+| Funciones (Funcs) | 98.38% | 90% |
+| Líneas (Lines) | 95.33% | 90% |
 | Ramas (Branch) | 86.39% | — |
 
 ### 2. Pruebas End-to-End (E2E) con Cypress
