@@ -4,7 +4,6 @@
 
 Aplicación web SPA (Single Page Application) desarrollada con React y Vite para la asignatura **Desarrollo Frontend II (PFY2202)**. Permite explorar un catálogo de destinos turísticos y consultar en tiempo real las opciones de vuelos y hoteles disponibles mediante una **arquitectura híbrida que integra REST y GraphQL** sobre un backend simulado con **Mock Service Worker (MSW)** y **Apollo Client**.
 
----
 
 ## 🚀 Características Principales
 
@@ -41,7 +40,6 @@ Aplicación web SPA (Single Page Application) desarrollada con React y Vite para
 - **Diseño Responsivo con Tailwind CSS:**
   - Paleta personalizada *Amanecer* (`color-primario`, `color-secundario`, `color-claro`, `color-oscuro`), composición de tarjetas (`OpcionViajeCard`) y clases reutilizables en `@layer components`.
 
----
 
 ## 🧪 Casos de Prueba Incluidos en el Mock (`src/mocks/data.js`)
 
@@ -57,7 +55,6 @@ El mock incluye distintos escenarios para validar la resiliencia de la interfaz:
 | **Marrakech** (`/destino/6`) | Omitido intencionalmente en `detallesViaje` para probar el manejo de errores GraphQL y el botón **Reintentar**. |
 | **ID inexistente** (`/destino/999`) | Muestra aviso de destino inexistente y omite la consulta GraphQL (`skip`). |
 
----
 
 ## 🛠️ Tecnologías Utilizadas
 
@@ -72,7 +69,6 @@ El mock incluye distintos escenarios para validar la resiliencia de la interfaz:
 - **Testing E2E:** Cypress (`cypress`)
 - **Calidad de Código (Linting):** ESLint (`eslint`, `eslint-plugin-react-hooks`, `eslint-plugin-react-refresh`)
 
----
 
 ## 📂 Estructura del Proyecto
 
@@ -86,6 +82,10 @@ viajes-jennifer-gonzalez-PFY2202-004A/
 │   └── support/
 │       ├── commands.js                # Comandos personalizados de Cypress
 │       └── e2e.js                     # Configuración global de soporte E2E
+├── docs/
+│   ├── cobertura-jest.png             # Captura del reporte de cobertura de Jest
+│   ├── linting.png                    # Captura de validación sin errores con ESLint
+│   └── pruebas-cypress.png            # Captura de ejecución de pruebas E2E en Cypress
 ├── public/
 │   └── mockServiceWorker.js           # Service Worker generado por MSW
 ├── src/
@@ -149,7 +149,6 @@ viajes-jennifer-gonzalez-PFY2202-004A/
 └── vite.config.js
 ```
 
----
 
 ## 🧪 Pruebas Automatizadas y Calidad de Código
 
@@ -170,11 +169,14 @@ npm run test:coverage
 | Líneas (Lines) | 95.33% | 90% |
 | Ramas (Branch) | 86.39% | — |
 
+#### Captura `npm run test:coverage`:
+![Reporte de cobertura con Jest](docs/cobertura-jest.png)
+
 ### 2. Pruebas End-to-End (E2E) con Cypress
 Las pruebas E2E validan los flujos reales del usuario en el navegador con el servidor de desarrollo y MSW activos (`cypress/e2e/albaviajes.cy.js`):
 1. **Carga inicial del catálogo (REST + MSW):** Verifica `nav`, `footer`, `h1` y la renderización de los 6 destinos.
 2. **Búsqueda en tiempo real:** Filtra destinos por país (`Japón`) y valida el mensaje de búsqueda sin coincidencias.
-3. **Navegación a detalle (React Router + GraphQL) y filtros:** Accede a Kioto (`/destino/1`), valida vuelos y hoteles, interactúa con *"Solo disponibles"* y regresa al inicio.
+3. **Navegación a detalle (React Router + GraphQL) y filtros:** Accede a **Kioto** (`/destino/1`), valida vuelos y hoteles, interactúa con *"Solo disponibles"* validando datos concretos y el efecto del filtro, luego regresa al inicio.
 4. **Manejo de errores GraphQL:** Accede a **Marrakech** (`/destino/6`), verifica la alerta `[role="alert"]` y el botón **Reintentar**.
 5. **Destino inexistente y ruta 404:** Comprueba el aviso en `/destino/999` y la vista `NotFound` en rutas inválidas con enlace de retorno.
 
@@ -190,13 +192,18 @@ npm run cy:open
 npm run cy:run
 ```
 
+#### Captura `npm run cy:run`:
+![Ejecución de pruebas E2E con Cypress](docs/pruebas-cypress.png)
+
 ### 3. Linting (ESLint)
 ```bash
 # Validar sintaxis, reglas de React Hooks, Jest y Cypress
 npm run lint
 ```
 
----
+#### Captura `npm run lint`:
+![Ejecución de Linting](docs/linting.png)
+
 
 ## ⚙️ Instrucciones de Instalación y Ejecución
 
